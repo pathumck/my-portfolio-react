@@ -1,1 +1,25 @@
+:root {
+  --mist: #edf1ec;
+  --paper: #ffffff;
+  --forest: #10302a;
+  --tea: #3e8e6b;
+  --tea-dark: #2b6b4f;
+  --sun: #f2c14e;
+  --muted: #4d6159;
+  --line: #d3dcd5;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Figtree", system-ui, sans-serif;
+}
 * { box-sizing: border-box; margin: 0; }
+html { overflow-y: scroll; font-size: 75%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { font-family: var(--body); background: var(--mist); color: var(--forest); line-height: 1.6; font-size: 1.0625rem; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.02em; }
+
+.page { min-height: 100vh; animation: open 0.25s ease-out; }
+@keyframes open { from { opacity: 0; transform: translateY(8px); } }
+.section { max-width: 1240px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px) 0; }
+.section h2 { font-size: clamp(2rem, 3.3vw, 3.2rem); margin-bottom: 16px; }
+.sub { color: var(--muted); max-width: 62ch; margin-bottom: 32px; }

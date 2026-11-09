@@ -43,6 +43,41 @@ function Header({ view, go }) {
   );
 }
 
+function Hero({ go }) {
+  return (
+    <section className="hero" id="home">
+      <div className="hero-text">
+        <p className="hello">Hi, I'm</p>
+        <h1>{profile.name}</h1>
+        <p className="role">{profile.role}</p>
+        <p className="lead">{profile.intro}</p>
+        <div className="actions">
+          <a className="btn primary" href={profile.cv} download>Download CV</a>
+          <a className="btn" href="#projects" onClick={(e) => { e.preventDefault(); go("projects"); }}>See my projects</a>
+        </div>
+        <div className="socials">
+          {[
+            ["linkedin", "LinkedIn"],
+            ["github", "GitHub"],
+            ["medium", "Medium"],
+            ["figma", "Figma"],
+          ].map(([k, label]) => (
+            <a key={k} href={profile.links[k]} target="_blank" rel="noreferrer" title={label}>
+              <img src={`/images/${k}.png`} alt={label} width="28" height="28" />
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="hero-photo">
+        <span className="sun" aria-hidden="true" />
+        <img src="/images/profile.png" alt="Portrait of Pathum Siyambalapitiya" />
+      </div>
+    </section>
+  );
+}
+
+const views = {};
+
 export default function App() {
   const [view, setView] = useState("home");
 
@@ -52,10 +87,14 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const Page = views[view];
+
   return (
     <>
       <Header view={view} go={go} />
-      <main key={view} className="page" />
+      <main key={view} className="page">
+        {Page ? <Page /> : <Hero go={go} />}
+      </main>
     </>
   );
 }

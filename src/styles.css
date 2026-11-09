@@ -30,6 +30,26 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -0.0
 .folders a:focus-visible { outline-offset: -2px; }
 body { padding-left: 112px; }
 
+.hero { height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); align-items: end; gap: 32px; padding: 0 clamp(20px, 5vw, 64px); max-width: none; margin: 0 auto; overflow-x: clip; }
+.hero-text { align-self: center; }
+.hello { color: var(--tea-dark); font-weight: 600; margin-bottom: 8px; }
+.hero h1 { font-size: clamp(2.8rem, 5.6vw, 6rem); font-weight: 800; }
+.role { font-family: var(--display); font-size: clamp(1.3rem, 1.95vw, 1.9rem); font-weight: 500; margin: 14px 0 20px; color: var(--tea-dark); }
+.lead { max-width: 52ch; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--forest); background: transparent; color: var(--forest); font: 600 1rem var(--body); text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.btn:hover { background: var(--forest); color: #fff; }
+.btn.primary { background: var(--forest); color: #fff; }
+.btn.primary:hover { background: var(--tea-dark); border-color: var(--tea-dark); }
+.socials { display: flex; gap: 14px; }
+.socials a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); transition: transform 0.15s; }
+.socials a:hover { transform: translateY(-3px); }
+
+.hero-photo { position: relative; justify-self: end; margin-right: calc(-1 * clamp(20px, 5vw, 64px)); width: min(80vh, 45vw); max-height: 100%; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; justify-content: center; }
+.hero-photo::before { content: ""; position: absolute; inset: 0 -12% 12% -12%; background: url("/images/splash.svg") center / contain no-repeat; }
+.hero-photo img { position: relative; width: 100%; display: block; }
+.sun { position: absolute; top: 14%; right: 12%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--sun); }
+
 .page { min-height: 100vh; animation: open 0.25s ease-out; }
 @keyframes open { from { opacity: 0; transform: translateY(8px); } }
 .section { max-width: 1240px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px) 0; }

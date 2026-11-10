@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { profile } from "./data.js";
+import { profile, education } from "./data.js";
 
 const nav = [
   ["home", "Home"],
@@ -76,7 +76,27 @@ function Hero({ go }) {
   );
 }
 
-const views = {};
+function About() {
+  return (
+    <section className="section" id="about">
+      <h2>About me</h2>
+      <div className="about-grid">
+        <p className="about-text">{profile.about}</p>
+        <ol className="timeline" aria-label="Education">
+          {education.map((e) => (
+            <li key={e.title}>
+              <span className="years">{e.years}</span>
+              <strong>{e.title}</strong>
+              <span>{e.place}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const views = { about: About };
 
 export default function App() {
   const [view, setView] = useState("home");

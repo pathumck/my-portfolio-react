@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { profile, education, skills } from "./data.js";
+import { profile, education, skills, projects } from "./data.js";
 
 const nav = [
   ["home", "Home"],
@@ -9,6 +9,19 @@ const nav = [
   ["gallery", "Gallery"],
   ["contact", "Contact"],
 ];
+
+const Icon = ({ d }) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+const icons = {
+  github: "M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",
+  arrow: "M7 17 17 7M8 7h9v9",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+  close: "M6 6l12 12M18 6 6 18",
+};
 
 const Folder = () => (
   <svg viewBox="0 0 32 28" width="38" height="33" aria-hidden="true">
@@ -120,7 +133,34 @@ function Skills() {
   );
 }
 
-const views = { about: About, skills: Skills };
+function Projects() {
+  return (
+    <section className="section" id="projects">
+      <h2>Projects</h2>
+      <p className="sub">
+        From Java and JavaFX desktop apps to full-stack web applications built with Spring Boot, React, Node.js, MySQL and MongoDB.
+      </p>
+      <div className="projects">
+        {projects.map((p) => (
+          <article key={p.title} className="project">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <ul>{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            <div className="project-links">
+              {p.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                  {l.label} <Icon d={icons.arrow} />
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const views = { about: About, skills: Skills, projects: Projects };
 
 export default function App() {
   const [view, setView] = useState("home");

@@ -93,3 +93,48 @@ export const skills = [
     items: [{ name: "Linux", icon: "skills/linux.svg" }, { name: "Windows", icon: "skills/windows.svg" }],
   },
 ];
+
+export const projects = [
+  {
+    title: "ST Clothing \u2013 QR-Based POS System",
+    text: "A desktop point of sale system for ST Clothing with QR-based transactions, inventory management and billing, with real-time stock updates.",
+    tags: ["Java", "JavaFX", "MySQL"],
+    links: [{ label: "GitHub", href: "https://github.com/pathumck/st-clothing-qr-based-pos" }],
+  },
+  {
+    title: "Green Shadow \u2013 Log Monitoring System",
+    text: "A web application for monitoring and analyzing field logs, with a Spring Boot REST API and an interactive jQuery frontend.",
+    tags: ["JavaScript", "jQuery", "Spring Boot", "MySQL"],
+    links: [
+      { label: "Frontend", href: "https://github.com/pathumck/green-shadow-jquery-frontend" },
+      { label: "Backend", href: "https://github.com/pathumck/green-shadow-springboot-backend" },
+    ],
+  },
+  {
+    title: "Green Shadow \u2013 Redeveloped",
+    text: "A full-stack rebuild of Green Shadow with a React and Redux frontend in TypeScript and a lightweight Node.js and Express REST API.",
+    tags: ["TypeScript", "React", "Redux", "Node.js", "Express.js", "MySQL"],
+    links: [
+      { label: "Frontend", href: "https://github.com/pathumck/green-shadow-react-frontend" },
+      { label: "Backend", href: "https://github.com/pathumck/green-shadow-node-backend" },
+    ],
+  },
+  {
+    title: "BlogIT \u2013 Blogging Web Application",
+    text: "A MERN-stack blogging app with Firebase authentication and role-based access control.",
+    tags: ["React", "Tailwind CSS", "Firebase Auth", "Node.js", "MongoDB"],
+    links: [{ label: "GitHub", href: "https://github.com/pathumck/blogIT-mern" }],
+  },
+  {
+    title: "Play Tech Chat Application",
+    text: "A JavaFX chat application built with Java and Scene Builder.",
+    tags: ["Java", "JavaFX"],
+    links: [{ label: "GitHub", href: "https://github.com/pathumck/Play-Tech-Chat-Application.git" }],
+  },
+  {
+    title: "Point of Sales System",
+    text: "A POS management system using a layered architecture, with Java, JavaFX and MySQL.",
+    tags: ["Java", "JavaFX", "MySQL"],
+    links: [{ label: "GitHub", href: "https://github.com/pathumck/layered-architecture-master.git" }],
+  },
+];

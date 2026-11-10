@@ -22,3 +22,74 @@ export const education = [
   { years: "2023 to 2025", title: "Higher Diploma in Software Engineering", place: "Institute of Software Engineering, Panadura" },
   { years: "2025 to 2026", title: "BSc (Hons) in Computer Science, final results pending in 2026", place: "University of Greater Manchester" },
 ];
+
+export const skills = [
+  {
+    group: "Languages & Markup",
+    items: [
+      { name: "Java", icon: "skills/java.svg" },
+      { name: "JavaScript", icon: "skills/javascript.svg" },
+      { name: "HTML5", icon: "skills/html5.svg" },
+      { name: "CSS3", icon: "skills/css3.svg" },
+      { name: "Regular Expressions", icon: "skills/regex.svg" },
+    ],
+  },
+  {
+    group: "Frontend",
+    items: [
+      { name: "React", icon: "skills/react.svg" },
+      { name: "Angular", icon: "skills/angular.svg" },
+      { name: "Bootstrap", icon: "skills/bootstrap.svg" },
+      { name: "Tailwind CSS", icon: "skills/tailwindcss.svg" },
+      { name: "jQuery", icon: "skills/jquery.svg" },
+      { name: "AJAX", icon: "skills/ajax.svg" },
+    ],
+  },
+  {
+    group: "Backend & Frameworks",
+    items: [
+      { name: "Spring", icon: "skills/spring.svg" },
+      { name: "Hibernate", icon: "skills/hibernate.svg" },
+      { name: "Node.js", icon: "skills/nodejs.svg" },
+      { name: "Express.js", icon: "skills/express.svg" },
+      { name: "JavaFX", icon: "skills/javafx.svg" },
+    ],
+  },
+  {
+    group: "Database & Build Tools",
+    items: [
+      { name: "MySQL", icon: "skills/mysql.svg" },
+      { name: "Maven", icon: "skills/maven.svg" },
+      { name: "Gradle", icon: "skills/gradle.svg" },
+    ],
+  },
+  {
+    group: "Version Control",
+    items: [
+      { name: "Git", icon: "skills/git.svg" },
+      { name: "GitHub", icon: "skills/github.svg" },
+    ],
+  },
+  {
+    group: "IDEs & Developer Tools",
+    items: [
+      { name: "IntelliJ IDEA", icon: "skills/intellij.svg" },
+      { name: "VS Code", icon: "skills/vscode.svg" },
+      { name: "Scene Builder", icon: "skills/scene-builder.png" },
+      { name: "Postman", icon: "skills/postman.svg" },
+      { name: "FileZilla", icon: "skills/filezilla.svg" },
+    ],
+  },
+  {
+    group: "Design & Diagramming",
+    items: [
+      { name: "Figma", icon: "skills/figma.svg" },
+      { name: "Canva", icon: "skills/canva.svg" },
+      { name: "Draw.io", icon: "skills/drawio.svg" },
+    ],
+  },
+  {
+    group: "Operating Systems",
+    items: [{ name: "Linux", icon: "skills/linux.svg" }, { name: "Windows", icon: "skills/windows.svg" }],
+  },
+];

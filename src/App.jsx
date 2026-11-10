@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { profile, education } from "./data.js";
+import { profile, education, skills } from "./data.js";
 
 const nav = [
   ["home", "Home"],
@@ -96,7 +96,31 @@ function About() {
   );
 }
 
-const views = { about: About };
+function Skills() {
+  return (
+    <section className="section" id="skills">
+      <h2>Skills</h2>
+      <p className="sub">My strongest skill is picking up new technologies quickly.</p>
+      <div className="skill-groups">
+        {skills.map((g) => (
+          <div className="skill-group" key={g.group}>
+            <h3>{g.group}</h3>
+            <ul>
+              {g.items.map((s) => (
+                <li key={s.name}>
+                  <span><img src={`/images/${s.icon}`} alt="" width="16" height="16" /></span>
+                  {s.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const views = { about: About, skills: Skills };
 
 export default function App() {
   const [view, setView] = useState("home");

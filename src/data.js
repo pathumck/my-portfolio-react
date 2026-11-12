@@ -138,3 +138,20 @@ export const projects = [
     links: [{ label: "GitHub", href: "https://github.com/pathumck/layered-architecture-master.git" }],
   },
 ];
+
+export const gallery = [
+  {
+    id: "innovesta",
+    tab: "Activities",
+    title: "Innovesta '23",
+    text: "I took part in Innovesta '23, a software innovation competition run by the Institute of Software Engineering in Panadura on 22nd September 2023. As a member of the student group \"BITFLIX\", I helped present our solutions, which sharpened my teamwork and problem-solving.",
+    images: [1, 2, 3, 4].map((i) => `/images/innovesta-${i}.jpg`),
+  },
+  {
+    id: "peacock",
+    tab: "Leisure",
+    title: "Peacock Hills hike",
+    text: "Peacock Hill stands about 1,518 m high near Pussellawa in Sri Lanka's central highlands, with views over the surrounding mountains and valleys.",
+    images: [1, 2, 3, 4].map((i) => `/images/peacock-${i}.jpg`),
+  },
+];

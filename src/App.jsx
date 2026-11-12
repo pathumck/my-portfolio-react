@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { profile, education, skills, projects } from "./data.js";
+import { profile, education, skills, projects, gallery } from "./data.js";
 
 const nav = [
   ["home", "Home"],
@@ -160,7 +160,44 @@ function Projects() {
   );
 }
 
-const views = { about: About, skills: Skills, projects: Projects };
+function Gallery() {
+  const [tab, setTab] = useState(gallery[0].id);
+  const [open, setOpen] = useState(null); // {images, index}
+  const current = gallery.find((g) => g.id === tab);
+  return (
+    <section className="section" id="gallery">
+      <h2>Gallery</h2>
+      <div className="tabs" role="tablist">
+        {gallery.map((g) => (
+          <button key={g.id} role="tab" aria-selected={tab === g.id} onClick={() => setTab(g.id)}>
+            {g.tab}
+          </button>
+        ))}
+      </div>
+      <div className="gallery-body" role="tabpanel">
+        <div>
+          <h3>{current.title}</h3>
+          <p>{current.text}</p>
+        </div>
+        <div className="photos">
+          {current.images.map((src, i) => (
+            <button key={src} onClick={() => setOpen({ images: current.images, index: i })} aria-label={`Open photo ${i + 1} of ${current.title}`}>
+              <img src={src} alt={`${current.title}, photo ${i + 1}`} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      </div>
+      {open && (
+        <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
+          <button className="close" onClick={() => setOpen(null)} aria-label="Close"><Icon d={icons.close} /></button>
+          <img src={open.images[open.index]} alt="" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
+    </section>
+  );
+}
+
+const views = { about: About, skills: Skills, projects: Projects, gallery: Gallery };
 
 export default function App() {
   const [view, setView] = useState("home");

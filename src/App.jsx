@@ -209,7 +209,36 @@ function Gallery() {
   );
 }
 
-const views = { about: About, skills: Skills, projects: Projects, gallery: Gallery };
+function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const send = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  };
+  return (
+    <section className="section contact" id="contact">
+      <div>
+        <h2>Let's work together</h2>
+        <p className="sub">I'm available for freelance work. Send a message or give me a call.</p>
+        <ul className="contact-list">
+          <li><Icon d={icons.mail} /><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><Icon d={icons.phone} /><a href={`tel:${profile.phone}`}>{profile.phone}</a></li>
+        </ul>
+      </div>
+      <form onSubmit={send}>
+        <label>Name<input required value={form.name} onChange={set("name")} autoComplete="name" /></label>
+        <label>Email<input required type="email" value={form.email} onChange={set("email")} autoComplete="email" /></label>
+        <label>Message<textarea required rows="5" value={form.message} onChange={set("message")} /></label>
+        <button className="btn primary" type="submit">Send message</button>
+      </form>
+    </section>
+  );
+}
+
+const views = { about: About, skills: Skills, projects: Projects, gallery: Gallery, contact: Contact };
 
 export default function App() {
   const [view, setView] = useState("home");

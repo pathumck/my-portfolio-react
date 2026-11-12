@@ -101,3 +101,13 @@ body { padding-left: 112px; }
 .lightbox img { max-height: 88vh; max-width: 100%; border-radius: 12px; }
 .close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: #fff; color: var(--forest); cursor: pointer; }
 
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+.contact-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.contact-list li { display: flex; align-items: center; gap: 12px; }
+.contact-list svg { color: var(--tea-dark); }
+form { display: grid; gap: 16px; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+input, textarea { font: 400 1rem var(--body); padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--mist); color: var(--forest); resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--tea); box-shadow: 0 0 0 3px rgba(62, 142, 107, 0.25); }
+form .btn { justify-self: start; }
+

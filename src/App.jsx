@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile, education, skills, projects, gallery } from "./data.js";
 
 const nav = [
@@ -164,6 +164,18 @@ function Gallery() {
   const [tab, setTab] = useState(gallery[0].id);
   const [open, setOpen] = useState(null); // {images, index}
   const current = gallery.find((g) => g.id === tab);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") setOpen((o) => ({ ...o, index: (o.index + 1) % o.images.length }));
+      if (e.key === "ArrowLeft") setOpen((o) => ({ ...o, index: (o.index - 1 + o.images.length) % o.images.length }));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <section className="section" id="gallery">
       <h2>Gallery</h2>

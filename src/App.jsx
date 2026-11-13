@@ -260,6 +260,10 @@ export default function App() {
   }, []);
 
   const Page = views[view];
+  const titles = Object.fromEntries(nav);
+  useEffect(() => {
+    document.title = view === "home" ? `${profile.name} | ${profile.role}` : `${titles[view]} | ${profile.name}`;
+  }, [view]);
 
   return (
     <>

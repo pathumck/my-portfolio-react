@@ -239,15 +239,25 @@ function Contact() {
 }
 
 const views = { about: About, skills: Skills, projects: Projects, gallery: Gallery, contact: Contact };
+const fromHash = () => {
+  const h = window.location.hash.slice(1);
+  return nav.some(([id]) => id === h) ? h : "home";
+};
 
 export default function App() {
-  const [view, setView] = useState("home");
+  const [view, setView] = useState(fromHash);
 
   const go = (id) => {
     window.history.pushState(null, "", `#${id}`);
     setView(id);
     window.scrollTo(0, 0);
   };
+
+  useEffect(() => {
+    const onPop = () => { setView(fromHash()); window.scrollTo(0, 0); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const Page = views[view];
 

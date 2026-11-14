@@ -111,3 +111,21 @@ input, textarea { font: 400 1rem var(--body); padding: 12px 14px; border: 1.5px 
 input:focus, textarea:focus { outline: none; border-color: var(--tea); box-shadow: 0 0 0 3px rgba(62, 142, 107, 0.25); }
 form .btn { justify-self: start; }
 
+@media (max-width: 860px) {
+  .hero, .about-grid, .gallery-body, .contact { grid-template-columns: 1fr; }
+  .hero { height: calc(100dvh - 76px); grid-template-rows: auto minmax(0, 1fr); }
+  .hero-text { align-self: center; }
+  .hero-photo { max-width: 420px; width: min(100%, 80vh); height: 100%; aspect-ratio: auto; margin: 0 auto; }
+  .hero-photo img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; }
+  body { padding-left: 0; padding-bottom: 76px; }
+  .page { min-height: calc(100dvh - 76px); }
+  .header { top: auto; width: auto; height: auto; flex-direction: row; justify-content: center; gap: 0; padding: 6px 8px; border-right: 0; border-top: 1px solid var(--line); right: 0; }
+  .brand { display: none; }
+  .folders { flex-direction: row; justify-content: space-around; max-width: 520px; }
+  .folders a { flex: 1; padding: 6px 2px 4px; font-size: 0.72rem; }
+  .folders svg { width: 28px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

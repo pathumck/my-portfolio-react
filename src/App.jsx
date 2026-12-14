@@ -56,13 +56,22 @@ function Header({ view, go }) {
   );
 }
 
+function RotatingRole() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setI((n) => (n + 1) % profile.roles.length), 2500);
+    return () => clearInterval(timer);
+  }, []);
+  return <span key={i} className="role-word">{profile.roles[i]}</span>;
+}
+
 function Hero({ go }) {
   return (
     <section className="hero" id="home">
       <div className="hero-text">
         <p className="hello">Hi, I'm</p>
         <h1>{profile.name}</h1>
-        <p className="role">{profile.role}</p>
+        <p className="role"><RotatingRole /></p>
         <p className="lead">{profile.intro}</p>
         <div className="actions">
           <a className="btn primary" href={profile.cv} download>Download CV</a>
